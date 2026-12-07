@@ -278,10 +278,14 @@ export async function GET(req, res) {
     }
 
     // Now safely pass the query to MongoDB
-    const agendaResults = await getAgendaItems(
-      { $and: agendaConditions },
-      { url: 1, text: 1 },
-    );
+    // const agendaResults = await getAgendaItems(
+    //   { $and: agendaConditions },
+    //   { url: 1, text: 1 },
+    // );
+
+    const agendaResults = await getAgendaItems({
+      $and: agendaConditions,
+    });
 
     // console.log("the agenda results", agendaResults);
 

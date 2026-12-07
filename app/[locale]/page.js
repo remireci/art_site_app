@@ -33,9 +33,16 @@ function getRandomSubset(arr, count) {
 
 function normalizeExhibition(exh) {
   return {
-    ...exh,
+    _id: exh._id,
+    title: exh.title,
+    artists: exh.artists,
+    location: exh.location,
+    domain: exh.domain,
+    url: exh.url,
+    date_end_st: exh.date_end_st,
+    image_reference: exh.image_reference,
     source: exh.source ?? "agenda",
-    snippet: exh.snippet ?? "",
+    snippet: "",
   };
 }
 
@@ -118,6 +125,17 @@ export default async function HomePage({ params }) {
     const randomExhibitions = getRandomSubset(exhibitions, 20).map(
       normalizeExhibition,
     );
+
+    const mosaicGroups = uniqueGroups.map((group) => ({
+      domain: group.domain,
+      exhibitions: group.exhibitions.map((exhibition) => ({
+        title: exhibition.title,
+        location: exhibition.location,
+        url: exhibition.url,
+        image_reference: exhibition.image_reference,
+        exhibition_url: exhibition.exhibition_url,
+      })),
+    }));
 
     // const extractWords = (title) =>
     //   title
@@ -212,7 +230,7 @@ export default async function HomePage({ params }) {
           <Search
             initialList={randomExhibitions}
             initialLocations={filteredLocations}
-            exhibitions={uniqueGroups}
+            exhibitions={mosaicGroups}
             locale={locale}
             ads={ads}
           />

@@ -36,10 +36,16 @@ export async function getMapData() {
   const [locationDocs, exhibitionDocs] = await Promise.all([
     getLocations({ onlyWithExhibitions: true }),
     getAgendaItems(getPublicExhibitionFilter(), {
+      _id: 1,
       title: 1,
       location: 1,
+      domain: 1,
       url: 1,
+      artists: 1,
+      date_end_st: 1,
       image_reference: 1,
+      exhibition_url: 1,
+      source: 1,
     }),
   ]);
 
@@ -121,7 +127,16 @@ export async function getMapData() {
       };
     }
 
-    groupedExhibitions[groupKey].exhibitions.push(exhibition);
+    groupedExhibitions[groupKey].exhibitions.push({
+      _id: exhibition._id,
+      title: exhibition.title,
+      location: exhibition.location,
+      url: exhibition.url,
+      artists: exhibition.artists,
+      date_end_st: exhibition.date_end_st,
+      image_reference: exhibition.image_reference,
+      exhibition_url: exhibition.exhibition_url,
+    });
   }
 
   const uniqueGroups: ExhibitionGroup[] = Object.values(groupedExhibitions).map(

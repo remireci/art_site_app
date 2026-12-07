@@ -51,32 +51,23 @@ async function getBaseImageSitemapData() {
   const currentDateString = currentDate.toISOString().split("T")[0];
 
   const [exhibitions, locationsData, citiesData] = await Promise.all([
-    getAgendaItems(
-      {
-        image_reference: { $exists: true, $ne: [] },
-        show: true,
-        date_end_st: { $gt: currentDateString },
-        $or: [
-          { date_begin_st: { $exists: false } },
-          { date_begin_st: null },
-          { date_begin_st: "" },
-          { date_begin_st: { $not: { $regex: /^\d{4}-\d{2}-\d{2}$/ } } },
-          {
-            date_begin_st: {
-              $lte: currentDateString,
-              $regex: /^\d{4}-\d{2}-\d{2}$/,
-            },
+    getAgendaItems({
+      image_reference: { $exists: true, $ne: [] },
+      show: true,
+      date_end_st: { $gt: currentDateString },
+      $or: [
+        { date_begin_st: { $exists: false } },
+        { date_begin_st: null },
+        { date_begin_st: "" },
+        { date_begin_st: { $not: { $regex: /^\d{4}-\d{2}-\d{2}$/ } } },
+        {
+          date_begin_st: {
+            $lte: currentDateString,
+            $regex: /^\d{4}-\d{2}-\d{2}$/,
           },
-        ],
-      },
-      {
-        title: 1,
-        image_reference: 1,
-        location: 1,
-        city: 1,
-        domain: 1,
-      },
-    ),
+        },
+      ],
+    }),
     getLocations({ onlyWithExhibitions: true }),
     getCities({ onlyWithExhibitions: true }),
   ]);

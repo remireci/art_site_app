@@ -12,7 +12,7 @@ import { useTranslations } from "next-intl";
 
 import type { ComponentProps } from "react";
 
-import type { MapLocation, ExhibitionGroup } from "@/lib/map/getMapData";
+import type { MapLocation } from "@/lib/map/getMapData";
 
 import type { SearchResult } from "@/types/search";
 
@@ -26,7 +26,7 @@ const MosaicTab = dynamic(() => import("./MosaicTab"), {
 interface SearchProps {
   initialList: SearchResult[];
   initialLocations: MapLocation[];
-  exhibitions: ExhibitionGroup[];
+  exhibitions: ComponentProps<typeof MosaicTab>["exhibitions"];
   locale: string;
   ads: ComponentProps<typeof AdsColumn>["ads"];
 }

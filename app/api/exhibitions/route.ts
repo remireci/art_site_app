@@ -31,12 +31,14 @@ export async function GET(
         }
       : baseFilter;
 
-    const exhibitions = await getAgendaItems(filter, {
-      title: 1,
-      location: 1,
-      url: 1,
-      image_reference: 1,
-    });
+    // const exhibitions = await getAgendaItems(filter, {
+    //   title: 1,
+    //   location: 1,
+    //   url: 1,
+    //   image_reference: 1,
+    // });
+
+    const exhibitions = await getAgendaItems(filter);
 
     return NextResponse.json(exhibitions, { status: 200 });
   } catch (error) {

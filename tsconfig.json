@@ -37,7 +37,7 @@
     "app/[locale]/page.js",
     "next-intl.config.mjs",
     "app/components/ImageDisplay.jsx",
-    "app/components/Search.jsx"
+    "app/components/Search.tsx"
   ],
   "exclude": ["node_modules"]
 }

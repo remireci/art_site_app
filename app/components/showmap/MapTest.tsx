@@ -444,6 +444,7 @@ const MapTest = React.memo(
                           slug={location.domain_slug}
                           locale={locale}
                           embedded={embedded}
+                          partner={partner}
                         />
                       </div>
                     </Popup>

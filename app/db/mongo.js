@@ -117,7 +117,7 @@ export async function getAgendaItems(query, projection = {}) {
     const collection = database.collection(collectionNameAgenda);
 
     // Perform the query, adjust as needed
-    const documents = await collection.find(query).toArray();
+    const documents = await collection.find(query, { projection }).toArray();
 
     return documents;
   } catch (error) {
