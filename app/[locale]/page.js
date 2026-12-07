@@ -2,7 +2,7 @@ import Search from "../components/Search";
 import ExploreNavigation from "@/components/ExploreNavigation";
 import { extractDomain } from "../utils/extractDomain";
 import { shuffleArray } from "../utils/shuffleArray";
-import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { locales } from "../../i18n.config";
 import { getValidAds } from "@/lib/ads";
 import Link from "next/link";
@@ -49,7 +49,7 @@ function normalizeExhibition(exh) {
 export default async function HomePage({ params }) {
   const { locale } = params;
 
-  unstable_setRequestLocale(locale);
+  setRequestLocale(locale);
 
   const t = await getTranslations("homepage");
   // const t = await getTranslations();

@@ -2,7 +2,7 @@ import { getLocations } from "../../../db/mongo.js";
 import Link from "next/link";
 import { Metadata } from "next";
 import LocationListSearch from "@/components/LocationListSearch";
-import { unstable_setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { locales } from "../../../../i18n.config";
 
 // Regenerate at most once every 24 hours, on request
@@ -51,7 +51,7 @@ export default async function LocationsListPage({
 }: LocationsListPageProps) {
   const { locale } = params;
 
-  unstable_setRequestLocale(locale);
+  setRequestLocale(locale);
 
   const locations: Array<any> = await getLocations({
     onlyWithExhibitions: true,

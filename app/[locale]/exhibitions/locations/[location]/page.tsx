@@ -9,7 +9,7 @@ import AdsColumn from "@/components/AdsColumn";
 import { getValidAds } from "@/lib/ads";
 import { convertToDomain } from "@/utils/convertToDomain";
 import { getOptimizedSrc } from "@/utils/getOptimizedSrc";
-import { unstable_setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { locales } from "../../../../../i18n.config";
 import Link from "next/link";
 
@@ -136,7 +136,7 @@ export default async function LocationPage({
   params: { locale: string; location: string };
 }) {
   const { locale, location } = params;
-  unstable_setRequestLocale(locale);
+  setRequestLocale(locale);
   const messages = await import(
     `../../../../../locales/${locale}/exhibitions.json`
   ).then((m) => m.default);

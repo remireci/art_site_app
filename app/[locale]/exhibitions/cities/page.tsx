@@ -2,7 +2,7 @@ import { getCities } from "../../../db/mongo.js";
 import { Metadata } from "next";
 import Link from "next/link";
 import CityListSearch from "@/components/CityListSearch";
-import { unstable_setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { locales } from "../../../../i18n.config";
 
 // Regenerate at most once every 24 hours, on request
@@ -59,7 +59,7 @@ export async function generateMetadata({
 export default async function CityList({ params }: LocationsListPageProps) {
   const { locale } = params;
 
-  unstable_setRequestLocale(locale);
+  setRequestLocale(locale);
 
   const cities: Array<any> = await getCities({ onlyWithExhibitions: true });
 

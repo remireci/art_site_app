@@ -8,7 +8,7 @@ import Footer from "../components/Footer";
 // import CookieConsentPopup from './components/CookieConsentPopup';
 import { NextIntlClientProvider } from "next-intl";
 import { locales, type Locale } from "../../i18n.config";
-import { unstable_setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import ChunkErrorHandler from "./ChunkErrorHandler";
 
@@ -95,7 +95,7 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  unstable_setRequestLocale(locale);
+  setRequestLocale(locale);
   let messages;
   try {
     const commonMessages = (await import(`../../locales/${locale}/common.json`))

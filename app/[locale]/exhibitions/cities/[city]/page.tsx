@@ -9,7 +9,7 @@ import { getCanonicalCityName } from "@/utils/getCanonicalCityName";
 import VenueFilter from "@/components/VenueFilter";
 import { interleaveByVenue } from "@/utils/interleaveByVenue";
 import { getDisplayVenueGroup } from "@/utils/getDisplayVenueGroup";
-import { unstable_setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { locales } from "../../../../../i18n.config";
 // import {
 //   SEO_CITY_ROUTE_BY_CITY_SLUG,
@@ -161,7 +161,7 @@ export default async function CityPage({
 }) {
   const { locale, city: slug } = params;
 
-  unstable_setRequestLocale(locale);
+  setRequestLocale(locale);
 
   const messages = await import(
     `../../../../../locales/${locale}/exhibitions.json`
