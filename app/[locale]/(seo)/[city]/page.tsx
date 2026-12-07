@@ -204,11 +204,12 @@ function getMetadataDescription(cityName: string) {
   return `Discover current and upcoming modern and contemporary art exhibitions in ${cityName}. Browse exhibition dates, venues, images, and direct links on Art Now Database.`;
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { locale: string; city: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ locale: string; city: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const { locale, city: routeCity } = params;
 
   const baseSlug = getSeoBaseSlug(routeCity);
@@ -291,11 +292,12 @@ export async function generateMetadata({
   };
 }
 
-export default async function SeoCityPage({
-  params,
-}: {
-  params: { locale: string; city: string };
-}) {
+export default async function SeoCityPage(
+  props: {
+    params: Promise<{ locale: string; city: string }>;
+  }
+) {
+  const params = await props.params;
   const { locale, city: routeCity } = params;
 
   const baseSlug = getSeoBaseSlug(routeCity);

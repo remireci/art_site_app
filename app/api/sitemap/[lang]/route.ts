@@ -72,9 +72,9 @@ export const revalidate = 3600;
 
 export async function GET(
   req: NextRequest,
-  context: { params: { lang: string } },
+  context: { params: Promise<{ lang: string }> },
 ) {
-  const lang = context.params.lang as Lang;
+  const lang = (await context.params).lang as Lang;
 
   if (!LANGUAGES.includes(lang)) {
     return new NextResponse("Invalid language", { status: 400 });

@@ -2,8 +2,8 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import SignupForm from '@/components/auth/signup/Signup';
 
-export default function SignupPage() {
-    const auth = cookies().get('auth_token');
+export default async function SignupPage() {
+    const auth = (await cookies()).get('auth_token');
 
     if (auth) {
         redirect('/dashboard');

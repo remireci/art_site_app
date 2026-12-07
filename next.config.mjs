@@ -5,17 +5,6 @@ const withNextIntl = createNextIntlPlugin("./i18n.ts");
 const nextConfig = {
   reactStrictMode: true,
 
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-
-  webpack: (config, { isServer }) => {
-    if (isServer) {
-      config.externals = [...(config.externals || []), "vm2"];
-    }
-    return config;
-  },
-
   images: {
     remotePatterns: [
       {

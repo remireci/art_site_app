@@ -245,11 +245,12 @@ function getMetadataDescription(cityName: string) {
   return `Modern and contemporary art exhibitions to see in ${cityName} this week, from major museums and foundations to gallery shows across the city.`;
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { locale: string; city: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ locale: string; city: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const { locale, city: routeCity } = params;
 
   const baseSlug = getSeoBaseSlug(routeCity);
@@ -363,11 +364,12 @@ export async function generateMetadata({
   };
 }
 
-export default async function ThisWeekSeoCityPage({
-  params,
-}: {
-  params: { locale: string; city: string };
-}) {
+export default async function ThisWeekSeoCityPage(
+  props: {
+    params: Promise<{ locale: string; city: string }>;
+  }
+) {
+  const params = await props.params;
   const { locale, city: routeCity } = params;
 
   const baseSlug = getSeoBaseSlug(routeCity);

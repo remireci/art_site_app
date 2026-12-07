@@ -3,11 +3,12 @@ import { Metadata } from "next";
 import AdsColumn from "@/components/AdsColumn";
 import { getValidAds } from "@/lib/ads";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { locale: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ locale: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const t = await getTranslations({
     locale: params.locale,
     namespace: "on-the-map",
@@ -48,11 +49,12 @@ type Ad = {
   title: string;
 };
 
-const Onthemap = async ({
-  params,
-}: {
-  params: { locale: string; city: string };
-}) => {
+const Onthemap = async (
+  props: {
+    params: Promise<{ locale: string; city: string }>;
+  }
+) => {
+  const params = await props.params;
   const { locale } = params;
   const t = await getTranslations("on-the-map");
   // const rawAds = await getValidAds();

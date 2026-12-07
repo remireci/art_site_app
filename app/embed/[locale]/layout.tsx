@@ -9,13 +9,15 @@ const roboto = Roboto({
   display: "swap",
 });
 
-export default function EmbedLayout({
+export default async function EmbedLayout({
   children,
-  params: { locale },
+  params,
 }: Readonly<{
   children: React.ReactNode;
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }>) {
+  const { locale } = await params;
+
   return (
     <html lang={locale}>
       <body className={`${roboto.className} m-0 overflow-hidden`}>

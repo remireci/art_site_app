@@ -8,11 +8,12 @@ export const metadata: Metadata = {
     "Explore curated city pages for modern and contemporary art exhibitions in Europe.",
 };
 
-export default function ArtExhibitionsInEuropePage({
-  params,
-}: {
-  params: { locale: string };
-}) {
+export default async function ArtExhibitionsInEuropePage(
+  props: {
+    params: Promise<{ locale: string }>;
+  }
+) {
+  const params = await props.params;
   const { locale } = params;
 
   return (

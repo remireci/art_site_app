@@ -7,7 +7,7 @@ import { Exhibition } from "@/types";
 
 
 export default async function DashboardPage() {
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const auth = cookieStore.get("auth_token");
 
   if (!auth) {

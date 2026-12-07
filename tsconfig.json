@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "es2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -12,12 +16,18 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "incremental": true,
     "paths": {
-      "@/*": ["./app/*"]
+      "@/*": [
+        "./app/*"
+      ]
     },
-    "types": ["node", "next", "next/image-types/global"],
+    "types": [
+      "node",
+      "next",
+      "next/image-types/global"
+    ],
     "plugins": [
       {
         "name": "next"
@@ -37,7 +47,10 @@
     "app/[locale]/page.js",
     "next-intl.config.mjs",
     "app/components/ImageDisplay.jsx",
-    "app/components/Search.tsx"
+    "app/components/Search.tsx",
+    ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules"
+  ]
 }

@@ -14,16 +14,17 @@ export function generateStaticParams() {
 }
 
 interface LocationsListPageProps {
-  params: {
+  params: Promise<{
     locale: string;
-  };
+  }>;
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { locale: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ locale: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const messages = await import(
     `../../../../locales/${params.locale}/exhibitions.json`
   )
@@ -46,9 +47,8 @@ export async function generateMetadata({
   };
 }
 
-export default async function LocationsListPage({
-  params,
-}: LocationsListPageProps) {
+export default async function LocationsListPage(props: LocationsListPageProps) {
+  const params = await props.params;
   const { locale } = params;
 
   setRequestLocale(locale);

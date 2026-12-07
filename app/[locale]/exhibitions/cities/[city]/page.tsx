@@ -51,11 +51,12 @@ export function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { locale: string; city: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ locale: string; city: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const { locale, city: slug } = params;
 
   // Load locale-specific messages
@@ -154,11 +155,12 @@ type Ad = {
   title: string;
 };
 
-export default async function CityPage({
-  params,
-}: {
-  params: { locale: string; city: string };
-}) {
+export default async function CityPage(
+  props: {
+    params: Promise<{ locale: string; city: string }>;
+  }
+) {
+  const params = await props.params;
   const { locale, city: slug } = params;
 
   setRequestLocale(locale);

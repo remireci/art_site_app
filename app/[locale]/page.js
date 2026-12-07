@@ -46,7 +46,8 @@ function normalizeExhibition(exh) {
   };
 }
 
-export default async function HomePage({ params }) {
+export default async function HomePage(props) {
+  const params = await props.params;
   const { locale } = params;
 
   setRequestLocale(locale);

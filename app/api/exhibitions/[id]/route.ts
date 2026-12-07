@@ -5,10 +5,8 @@ const uri = process.env.MONGODB_URI!;
 const dbName = "Agenda";
 const collectionName = "Agenda_AI";
 
-export async function PATCH(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
+export async function PATCH(request: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const client = new MongoClient(uri);
   try {
     const body = await request.json();

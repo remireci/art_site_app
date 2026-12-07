@@ -24,11 +24,12 @@ export function generateStaticParams() {
 
 // app/[locale]/exhibitions/locations/[location]/page.tsx
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { locale: string; location: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ locale: string; location: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const { locale, location } = params;
 
   // Load locale-specific messages
@@ -130,11 +131,12 @@ type Ad = {
   title: string;
 };
 
-export default async function LocationPage({
-  params,
-}: {
-  params: { locale: string; location: string };
-}) {
+export default async function LocationPage(
+  props: {
+    params: Promise<{ locale: string; location: string }>;
+  }
+) {
+  const params = await props.params;
   const { locale, location } = params;
   setRequestLocale(locale);
   const messages = await import(

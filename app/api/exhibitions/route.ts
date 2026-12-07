@@ -2,10 +2,7 @@ import { NextResponse, NextRequest } from "next/server";
 import { getAgendaItems, addExhibition } from "../../db/mongo.js";
 import { getPublicExhibitionFilter } from "@/lib/map/getPublicExhibitionFilter";
 
-export async function GET(
-  req: NextRequest,
-  { params }: { params: { location: string } },
-) {
+export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const domain = searchParams.get("domain");

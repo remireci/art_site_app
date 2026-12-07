@@ -6,8 +6,8 @@ import MapClient from "./MapClient";
 export const revalidate = 300;
 
 type PageProps = {
-  params: { locale: string };
-  searchParams?: { city?: string | string[] };
+  params: Promise<{ locale: string }>;
+  searchParams?: Promise<{ city?: string | string[] }>;
 };
 
 const headings: Record<string, string> = {
@@ -28,9 +28,8 @@ const descriptions: Record<string, string> = {
   nl: "Ontdek actuele en toekomstige kunsttentoonstellingen in Europa. Verken musea en galeries op een interactieve kaart of zoek op stad.",
 };
 
-export async function generateMetadata({
-  params,
-}: PageProps): Promise<Metadata> {
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+  const params = await props.params;
   const locale = params.locale;
 
   return {
@@ -54,7 +53,9 @@ export async function generateMetadata({
   };
 }
 
-export default async function MapPage({ params, searchParams }: PageProps) {
+export default async function MapPage(props: PageProps) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const { locations, exhibitions } = await getMapData();
 
   const locale = params.locale;

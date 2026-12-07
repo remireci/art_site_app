@@ -2,10 +2,8 @@ import { ObjectId } from "mongodb";
 import { NextRequest, NextResponse } from "next/server";
 import { getAgendaItems } from "../../../db/mongo.js"; // Adjust path based on your project structure
 
-export async function GET(
-  req: NextRequest,
-  { params }: { params: { location: string } }
-) {
+export async function GET(req: NextRequest, props: { params: Promise<{ location: string }> }) {
+  const params = await props.params;
   console.log("Received location param:", params.location);
   try {
     const today = new Date();

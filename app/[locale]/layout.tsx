@@ -38,11 +38,10 @@ const translations: Record<
   nl: nlCommon,
 };
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { locale: string };
+export async function generateMetadata(props: {
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
+  const params = await props.params;
   const locale = (params.locale as "en" | "fr" | "nl") || "en";
   const t = translations[locale]?.home || translations.en.home;
 
@@ -86,11 +85,17 @@ const addJsonLd = () => {
 
 export default async function LocaleLayout({
   children,
-  params: { locale },
+  params,
 }: Readonly<{
   children: React.ReactNode;
-  params: { locale: string };
+  params: Promise<{ locale: string }>;
 }>) {
+  const { locale } = await params;
+
+  if (!locales.includes(locale as Locale)) {
+    notFound();
+  }
+
   if (!locales.includes(locale as Locale)) {
     notFound();
   }
@@ -120,7 +125,9 @@ export default async function LocaleLayout({
   // const locale = params.locale || "en";
 
   // const { locale } = params;
-  const metadata = await generateMetadata({ params: { locale } });
+  const metadata = await generateMetadata({
+    params: Promise.resolve({ locale }),
+  });
   const { alternates } = metadata;
 
   return (
