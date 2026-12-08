@@ -1,9 +1,14 @@
-import crypto from "crypto";
+import "server-only";
+import { createHmac } from "node:crypto";
 
-export function hashCode(code: string): string {
-  return crypto.createHash("sha256").update(code).digest("hex");
-}
+export function hashCode(email: string, code: string): string {
+  const secret = process.env.LOGIN_CODE_SECRET;
 
-export function verifyCode(inputCode: string, hashedCode: string): boolean {
-  return hashCode(inputCode) === hashedCode;
+  if (!secret || !/^[a-f0-9]{64}$/i.test(secret)) {
+    throw new Error("Invalid LOGIN_CODE_SECRET configuration");
+  }
+
+  return createHmac("sha256", Buffer.from(secret, "hex"))
+    .update(JSON.stringify([email, code]))
+    .digest("hex");
 }

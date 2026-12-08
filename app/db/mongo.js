@@ -1,4 +1,4 @@
-import { verifyCode } from "@/lib/codeUtils";
+import { hashCode } from "@/lib/codeUtils";
 import { MongoClient, ObjectId } from "mongodb";
 import { cache } from "react";
 import clientPromise from "@/lib/mongoClient";
@@ -342,6 +342,49 @@ export async function getLocationByDomain(domain) {
     console.error(`Error fetching location for domain ${domain}:`, error);
     return null;
   }
+}
+
+export async function getInstitutionForLogin(domain) {
+  const client = await clientPromise;
+
+  const database = client.db(dbNameAgenda);
+  const collection = database.collection(collectionNameLocations);
+
+  const locations = await collection.find({ domain }).limit(2).toArray();
+
+  if (locations.length !== 1) {
+    return null;
+  }
+
+  const location = locations[0];
+
+  if (location.confirmed !== true) {
+    return null;
+  }
+
+  return location;
+}
+
+export async function updateInstitutionExhibition(
+  exhibitionId,
+  domain,
+  fields,
+) {
+  const client = await clientPromise;
+
+  const collection = client.db(dbNameAgenda).collection(collectionNameAgenda);
+
+  const filter = {
+    _id: exhibitionId,
+    domain,
+  };
+
+  // Do not publish exhibitions awaiting review.
+  if (fields.show === true) {
+    filter.needs_review = { $ne: true };
+  }
+
+  return collection.updateOne(filter, { $set: fields });
 }
 
 export async function getLocationBySlug(slug) {
@@ -806,6 +849,30 @@ export async function createUser(email, locationId) {
   }
 }
 
+export async function getOrCreateInstitutionUser(email, locationId) {
+  const client = await clientPromise;
+
+  const users = client.db(dbNameUsers).collection(collectionNameUsers);
+
+  return users.findOneAndUpdate(
+    { email },
+    {
+      $setOnInsert: {
+        email,
+        locationId,
+        createdAt: new Date(),
+        role: "user",
+        verified: true,
+      },
+    },
+    {
+      upsert: true,
+      returnDocument: "after",
+      includeResultMetadata: false,
+    },
+  );
+}
+
 export async function findUser(email) {
   try {
     const client = await clientPromise;
@@ -816,24 +883,6 @@ export async function findUser(email) {
     const user = await users.findOne({ email });
 
     return user;
-  } catch (error) {
-    console.error(`Error finding user with email ${email}:`, error);
-    return null;
-  }
-}
-
-export async function updateUserField(email, field, value) {
-  try {
-    const client = await clientPromise;
-
-    const database = client.db(dbNameUsers);
-    const users = database.collection(collectionNameUsers);
-
-    console.log("the email", email);
-
-    const user = await users.updateOne({ email }, { $set: { [field]: value } });
-
-    // return user;
   } catch (error) {
     console.error(`Error finding user with email ${email}:`, error);
     return null;
@@ -856,13 +905,22 @@ export async function createLocation(institutionData) {
   return result.insertedId;
 }
 
+export async function updateUserField(email, field, value) {
+  const client = await clientPromise;
+
+  const database = client.db(dbNameUsers);
+  const users = database.collection(collectionNameUsers);
+
+  return users.updateOne({ email }, { $set: { [field]: value } });
+}
+
 export async function updateLocationField(locationId, field, value) {
   const client = await clientPromise;
 
   const database = client.db(dbNameAgenda);
   const collection = database.collection(collectionNameLocations);
-  // const database = client.db(dbNameLocations);
-  await collection.updateOne(
+
+  return collection.updateOne(
     { _id: new ObjectId(locationId) },
     { $set: { [field]: value } },
   );
@@ -882,37 +940,27 @@ export async function saveLoginCode(email, code, expires) {
 }
 
 export async function checkLoginCode(email, code) {
-  try {
-    const client = await clientPromise;
+  const client = await clientPromise;
 
-    const database = client.db(dbNameUsers);
-    const loginCodes = database.collection(collectionNameLoginCodes);
+  const database = client.db(dbNameUsers);
+  const loginCodes = database.collection(collectionNameLoginCodes);
 
-    const login = await loginCodes.findOne({ email });
+  const codeHash = hashCode(email, code);
 
-    if (!login) {
-      return { valid: false, reason: "No login code found for this email." };
-    }
+  const result = await loginCodes.deleteOne({
+    email,
+    code: codeHash,
+    expires: { $gt: new Date() },
+  });
 
-    const isValid = verifyCode(code, login.code);
-
-    if (!isValid) {
-      return {
-        valid: false,
-        reason: "Invalid code. Please check your code and try again.",
-      };
-    }
-
-    const now = new Date();
-    if (login.expires && login.expires < now) {
-      return { valid: false, reason: "Code has expired." };
-    }
-
-    return { valid: true };
-  } catch (error) {
-    console.error("Error checking login code:", error);
-    return { valid: false, reason: "Internal error." };
+  if (result.deletedCount !== 1) {
+    return {
+      valid: false,
+      reason: "Invalid or expired login code.",
+    };
   }
+
+  return { valid: true };
 }
 
 export async function createAuthLog(log) {
@@ -927,6 +975,76 @@ export async function createAuthLog(log) {
     console.error("Error inserting auth log:", error);
     return { valid: false, reason: "Internal error." };
   }
+}
+
+async function getSessionsCollection() {
+  const client = await clientPromise;
+
+  return client.db(dbNameUsers).collection("auth_sessions");
+}
+
+export async function saveAuthSession(tokenHash, email, expiresAt) {
+  const sessions = await getSessionsCollection();
+
+  await sessions.insertOne({
+    _id: tokenHash,
+    email,
+    createdAt: new Date(),
+    expiresAt,
+  });
+}
+
+export async function incrementAuthRateLimit(id, expiresAt) {
+  const client = await clientPromise;
+
+  const collection = client.db(dbNameUsers).collection("auth_rate_limits");
+
+  const update = {
+    $inc: { count: 1 },
+    $setOnInsert: { expiresAt },
+  };
+
+  let record;
+
+  try {
+    record = await collection.findOneAndUpdate({ _id: id }, update, {
+      upsert: true,
+      returnDocument: "after",
+    });
+  } catch (error) {
+    // Handle concurrent creation of the same counter.
+    if (error?.code !== 11000) {
+      throw error;
+    }
+
+    record = await collection.findOneAndUpdate({ _id: id }, update, {
+      upsert: false,
+      returnDocument: "after",
+    });
+  }
+
+  if (!record || !Number.isSafeInteger(record.count)) {
+    throw new Error("Rate limit counter unavailable");
+  }
+
+  return record.count;
+}
+
+export async function findAuthSession(tokenHash) {
+  const sessions = await getSessionsCollection();
+
+  return sessions.findOne({
+    _id: tokenHash,
+    expiresAt: { $gt: new Date() },
+  });
+}
+
+export async function deleteAuthSession(tokenHash) {
+  const sessions = await getSessionsCollection();
+
+  await sessions.deleteOne({
+    _id: tokenHash,
+  });
 }
 
 export async function updateImageReference(exhibitionId, imageUrl) {

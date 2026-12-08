@@ -8,6 +8,8 @@ const transporter = nodemailer.createTransport({
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
   },
+  disableFileAccess: true,
+  disableUrlAccess: true,
 });
 
 export async function sendCodeEmail(to: string, code: string) {
@@ -23,7 +25,7 @@ export async function sendCodeEmail(to: string, code: string) {
   await transporter.sendMail({
     from: `"Art Now Database" <${process.env.SMTP_USER}>`,
     to,
-    subject: `Your login code ${code}`,
+    subject: "Your Art Now Database login code",
     html,
   });
 }

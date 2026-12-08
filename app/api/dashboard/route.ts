@@ -1,44 +1,21 @@
 import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import User from "@/models/User";
-import Location from "@/models/Location";
-import { findUser, getLocationByDomain, createUser } from "@/db/mongo";
+import { getInstitutionAccess } from "@/lib/auth/institution";
+import { updateUserField, updateLocationField } from "@/db/mongo";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get("auth_token");
+    const access = await getInstitutionAccess();
 
-    if (!token || !token.value) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!access.ok) {
+      return NextResponse.json(
+        { error: "Access denied" },
+        { status: access.status },
+      );
     }
 
-    const parsed = JSON.parse(token.value);
-    const email = parsed.email;
-    // const email = "dirk_mertens@fastmail.fm";
-    const domain = email.split("@")[1];
-
-    let user = await findUser(email);
-
-    // if token but not yet a user, the user should be created
-    if (!user) {
-      const location = await getLocationByDomain(domain);
-
-      //   console.log("this is the location", location);
-      user = await createUser(email, location?._id || null);
-
-      return NextResponse.json({
-        user: {
-          email: user?.email,
-          role: user?.role || "user",
-        },
-        location,
-      });
-    }
-
-    const location = user.locationId ? await getLocationByDomain(domain) : null;
+    const { user, institution } = access;
 
     return NextResponse.json({
       user: {
@@ -46,10 +23,23 @@ export async function GET() {
         name: user.name || null,
         role: user.role || "user",
       },
-      location,
+      location: {
+        location: institution.location,
+        description: institution.description,
+        city: institution.city,
+        mail: institution.mail,
+        address: institution.address,
+        phone: institution.phone,
+        url: institution.url,
+        exhibitions_url: institution.exhibitions_url,
+        disable_scraping: institution.disable_scraping,
+        check_coordinates: institution.check_coordinates,
+        show: institution.show,
+      },
     });
   } catch (error) {
     console.error("Dashboard API error:", error);
+
     return NextResponse.json({ error: "Server error" }, { status: 500 });
   }
 }

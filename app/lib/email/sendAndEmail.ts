@@ -9,16 +9,18 @@ type SendEmailResult =
   | { success: false; error: string };
 
 export async function sendAndEmail(
-  email: string | null
+  email: string | null,
 ): Promise<SendEmailResult> {
   const transporter = nodemailer.createTransport({
     host: process.env.SMTP_HOST,
     port: 465,
-    secure: true, // STARTTLS
+    secure: true, // Implicit TLS
     auth: {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASS,
     },
+    disableFileAccess: true,
+    disableUrlAccess: true,
   });
 
   try {

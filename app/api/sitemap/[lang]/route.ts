@@ -69,6 +69,11 @@ function generateLocalizedUrls(path: string): AlternateUrl[] {
 }
 
 export const revalidate = 3600;
+export const dynamic = "force-static";
+
+export function generateStaticParams() {
+  return LANGUAGES.map((lang) => ({ lang }));
+}
 
 export async function GET(
   req: NextRequest,

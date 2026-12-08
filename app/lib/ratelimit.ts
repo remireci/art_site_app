@@ -1,33 +1,24 @@
-import { createClient } from "redis";
+import "server-only";
 
-const redis =
-  process.env.REDIS_URL && typeof window === "undefined"
-    ? createClient({ url: process.env.REDIS_URL })
-    : null;
-
-if (redis) redis.connect().catch(console.error);
-
-const memoryStore = new Map<string, { count: number; expires: number }>();
+import { createHash } from "node:crypto";
+import { incrementAuthRateLimit } from "@/db/mongo";
 
 export async function isRateLimited(
   key: string,
   maxAttempts = 5,
-  windowSecs = 600
-) {
-  const now = Date.now();
+  windowSecs = 600,
+): Promise<boolean> {
+  const windowMs = windowSecs * 1000;
 
-  if (redis) {
-    const attempts = await redis.incr(key);
-    if (attempts === 1) await redis.expire(key, windowSecs);
-    return attempts > maxAttempts;
-  } else {
-    const record = memoryStore.get(key);
-    if (!record || now > record.expires) {
-      memoryStore.set(key, { count: 1, expires: now + windowSecs * 1000 });
-      return false;
-    } else {
-      record.count++;
-      return record.count > maxAttempts;
-    }
-  }
+  const windowStart = Math.floor(Date.now() / windowMs) * windowMs;
+
+  const expiresAt = new Date(windowStart + windowMs + 60_000);
+
+  const id = createHash("sha256")
+    .update(JSON.stringify([key, windowSecs, windowStart]))
+    .digest("hex");
+
+  const count = await incrementAuthRateLimit(id, expiresAt);
+
+  return count > maxAttempts;
 }

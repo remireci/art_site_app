@@ -1,17 +1,16 @@
-import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
-import SignupForm from '@/components/auth/signup/Signup';
+import { redirect } from "next/navigation";
+import SignupForm from "@/components/auth/signup/Signup";
+import { getSession } from "@/lib/auth/session";
 
 export default async function SignupPage() {
-    const auth = (await cookies()).get('auth_token');
+  const session = await getSession();
 
-    if (auth) {
-        redirect('/dashboard');
-    }
+  if (session) {
+    redirect("/dashboard");
+  }
 
-    return <SignupForm />;
+  return <SignupForm />;
 }
-
 
 // 'use client';
 
@@ -103,7 +102,6 @@ export default async function SignupPage() {
 //             setMessage('Submission failed. Try again later.');
 //         }
 //     };
-
 
 //     const emailDomain = extractDomain(institution.contactEmail);
 //     const urlDomain = extractDomain(institution.url);
