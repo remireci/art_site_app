@@ -11,6 +11,7 @@ import { convertToDomain } from "@/utils/convertToDomain";
 import { getOptimizedSrc } from "@/utils/getOptimizedSrc";
 import { setRequestLocale } from "next-intl/server";
 import { locales } from "../../../../../i18n.config";
+import { sanitizeDescription } from "../../../../lib/sanitizeDescription";
 import Link from "next/link";
 
 export const revalidate = 43200;
@@ -24,11 +25,9 @@ export function generateStaticParams() {
 
 // app/[locale]/exhibitions/locations/[location]/page.tsx
 
-export async function generateMetadata(
-  props: {
-    params: Promise<{ locale: string; location: string }>;
-  }
-): Promise<Metadata> {
+export async function generateMetadata(props: {
+  params: Promise<{ locale: string; location: string }>;
+}): Promise<Metadata> {
   const params = await props.params;
   const { locale, location } = params;
 
@@ -131,11 +130,9 @@ type Ad = {
   title: string;
 };
 
-export default async function LocationPage(
-  props: {
-    params: Promise<{ locale: string; location: string }>;
-  }
-) {
+export default async function LocationPage(props: {
+  params: Promise<{ locale: string; location: string }>;
+}) {
   const params = await props.params;
   const { locale, location } = params;
   setRequestLocale(locale);
@@ -346,7 +343,7 @@ export default async function LocationPage(
                       <div className="absolute z-10 inset-0 bg-white/90 backdrop-blur-sm text-gray-800 text-sm p-4 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 overflow-y-auto overflow-x-hidden mb-12 pointer-events-auto">
                         <div
                           dangerouslySetInnerHTML={{
-                            __html: exhibition.description,
+                            __html: sanitizeDescription(exhibition.description),
                           }}
                         />
                       </div>
@@ -434,7 +431,7 @@ export default async function LocationPage(
                       <div className="absolute z-10 inset-0 bg-white/90 backdrop-blur-sm text-gray-800 text-sm p-4 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 overflow-y-auto overflow-x-hidden mb-12 pointer-events-auto">
                         <div
                           dangerouslySetInnerHTML={{
-                            __html: exhibition.description,
+                            __html: sanitizeDescription(exhibition.description),
                           }}
                         />
                       </div>
@@ -515,7 +512,7 @@ export default async function LocationPage(
                       <div className="absolute z-10 inset-0 bg-white/90 backdrop-blur-sm text-gray-800 text-sm p-4 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 overflow-y-auto overflow-x-hidden mb-12 pointer-events-auto">
                         <div
                           dangerouslySetInnerHTML={{
-                            __html: exhibition.description,
+                            __html: sanitizeDescription(exhibition.description),
                           }}
                         />
                       </div>

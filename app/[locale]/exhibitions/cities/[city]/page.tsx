@@ -11,6 +11,7 @@ import { interleaveByVenue } from "@/utils/interleaveByVenue";
 import { getDisplayVenueGroup } from "@/utils/getDisplayVenueGroup";
 import { setRequestLocale } from "next-intl/server";
 import { locales } from "../../../../../i18n.config";
+import { sanitizeDescription } from "../../../../lib/sanitizeDescription";
 // import {
 //   SEO_CITY_ROUTE_BY_CITY_SLUG,
 //   THIS_WEEK_CITY_ROUTE_BY_CITY_SLUG,
@@ -51,11 +52,9 @@ export function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata(
-  props: {
-    params: Promise<{ locale: string; city: string }>;
-  }
-): Promise<Metadata> {
+export async function generateMetadata(props: {
+  params: Promise<{ locale: string; city: string }>;
+}): Promise<Metadata> {
   const params = await props.params;
   const { locale, city: slug } = params;
 
@@ -155,11 +154,9 @@ type Ad = {
   title: string;
 };
 
-export default async function CityPage(
-  props: {
-    params: Promise<{ locale: string; city: string }>;
-  }
-) {
+export default async function CityPage(props: {
+  params: Promise<{ locale: string; city: string }>;
+}) {
   const params = await props.params;
   const { locale, city: slug } = params;
 
@@ -439,7 +436,9 @@ export default async function CityPage(
                         <div className="absolute z-10 inset-0 bg-white/90 backdrop-blur-sm text-gray-800 text-sm p-4 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 overflow-y-auto overflow-x-hidden mb-12 pointer-events-auto">
                           <div
                             dangerouslySetInnerHTML={{
-                              __html: exhibition.description,
+                              __html: sanitizeDescription(
+                                exhibition.description,
+                              ),
                             }}
                           />
                         </div>
@@ -528,7 +527,9 @@ export default async function CityPage(
                             <div className="absolute z-10 inset-0 bg-white/90 backdrop-blur-sm text-gray-800 text-sm p-4 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 overflow-y-auto overflow-x-hidden mb-12 pointer-events-auto">
                               <div
                                 dangerouslySetInnerHTML={{
-                                  __html: exhibition.description,
+                                  __html: sanitizeDescription(
+                                    exhibition.description,
+                                  ),
                                 }}
                               />
                             </div>
@@ -624,7 +625,9 @@ export default async function CityPage(
                         <div className="absolute z-10 inset-0 bg-white/90 backdrop-blur-sm text-gray-800 text-sm p-4 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 overflow-y-auto overflow-x-hidden mb-12 pointer-events-auto">
                           <div
                             dangerouslySetInnerHTML={{
-                              __html: exhibition.description,
+                              __html: sanitizeDescription(
+                                exhibition.description,
+                              ),
                             }}
                           />
                         </div>
