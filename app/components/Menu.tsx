@@ -5,7 +5,6 @@ import { useLocale, useTranslations } from "next-intl";
 import { Map } from "lucide-react";
 
 import LocaleSwitcher from "./LocaleSwitcher";
-import UserMenuButtonWrapper from "./UserMenuButtonWrapper";
 
 interface MenuProps {
   onNavigate?: () => void;
@@ -92,7 +91,6 @@ export default function Menu({ onNavigate }: MenuProps) {
         </div>
 
         <div className="flex items-center gap-5 border-t border-slate-200 pt-3">
-          <UserMenuButtonWrapper />
           <LocaleSwitcher />
         </div>
       </div>
@@ -123,7 +121,6 @@ export default function Menu({ onNavigate }: MenuProps) {
           </Link>
         ))}
 
-        <UserMenuButtonWrapper />
         <LocaleSwitcher />
       </div>
     </nav>

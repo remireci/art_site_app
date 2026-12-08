@@ -149,8 +149,6 @@ const Search = ({
         );
 
         localStorage.setItem("articles", JSON.stringify(articles));
-
-        localStorage.setItem("articles", JSON.stringify(articles));
       } catch (error) {
         if (controller.signal.aborted) return;
 

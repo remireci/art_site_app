@@ -126,6 +126,18 @@ export async function getAgendaItems(query, projection = {}) {
   }
 }
 
+export async function searchAgendaItems(query, projection) {
+  const client = await clientPromise;
+
+  const collection = client.db(dbNameAgenda).collection(collectionNameAgenda);
+
+  return collection
+    .find(query, { projection })
+    .limit(100)
+    .maxTimeMS(2000)
+    .toArray();
+}
+
 export const getExhibitionsByDomain = async (domain, options = {}) => {
   const {
     includeHidden = false,

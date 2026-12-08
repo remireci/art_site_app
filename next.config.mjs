@@ -18,10 +18,6 @@ const nextConfig = {
         pathname: "/agenda/**",
       },
     ],
-    domains: [
-      "qajctwxzbqddkfsqhrwn.supabase.co",
-      "pub-1070865a23b94011a35efcf0cf91803e.r2.dev",
-    ],
   },
 
   async redirects() {
