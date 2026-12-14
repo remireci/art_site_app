@@ -41,6 +41,7 @@ export default function Menu({ onNavigate }: MenuProps) {
         <div>
           <Link
             href={`/${locale}`}
+            prefetch={false}
             onClick={onNavigate}
             className="text-sm font-medium text-slate-700 hover:text-slate-900 hover:underline underline-offset-4"
           >
@@ -55,6 +56,7 @@ export default function Menu({ onNavigate }: MenuProps) {
               <Link
                 key={link.href}
                 href={link.href}
+                prefetch={false}
                 onClick={onNavigate}
                 className={linkStyle}
               >
@@ -81,6 +83,7 @@ export default function Menu({ onNavigate }: MenuProps) {
               <Link
                 key={link.href}
                 href={link.href}
+                prefetch={false}
                 onClick={onNavigate}
                 className={linkStyle}
               >
@@ -99,24 +102,38 @@ export default function Menu({ onNavigate }: MenuProps) {
       <div className="hidden lg:flex flex-wrap items-center gap-x-5 gap-y-2">
         <Link
           href={`/${locale}/map`}
+          prefetch={false}
           className={`${linkStyle} flex items-center gap-1 font-medium`}
         >
           <Map size={16} strokeWidth={1.5} />
           Exhibition map
         </Link>
 
-        <Link href={`/${locale}/exhibitions/cities`} className={linkStyle}>
+        <Link
+          href={`/${locale}/exhibitions/cities`}
+          prefetch={false}
+          className={linkStyle}
+        >
           Cities
         </Link>
 
-        <Link href={`/${locale}/exhibitions/locations`} className={linkStyle}>
+        <Link
+          href={`/${locale}/exhibitions/locations`}
+          prefetch={false}
+          className={linkStyle}
+        >
           Locations
         </Link>
 
         <span className="mx-1 h-5 border-l border-slate-300" />
 
         {aboutLinks.map((link) => (
-          <Link key={link.href} href={link.href} className={linkStyle}>
+          <Link
+            key={link.href}
+            href={link.href}
+            prefetch={false}
+            className={linkStyle}
+          >
             {link.label}
           </Link>
         ))}

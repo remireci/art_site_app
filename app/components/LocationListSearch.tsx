@@ -60,6 +60,7 @@ export default function LocationListSearch({
               <li key={location._id || location.id || location.domain_slug}>
                 <Link
                   href={`/${locale}/exhibitions/locations/${location.domain_slug}`}
+                  prefetch={false}
                   className="flex min-h-[56px] items-center justify-between rounded-md border border-slate-200 bg-white px-4 py-3 text-slate-700 transition hover:bg-slate-50 hover:underline"
                 >
                   <span className="text-slate-600">{location.name}</span>

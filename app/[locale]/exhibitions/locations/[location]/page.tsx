@@ -296,6 +296,7 @@ export default async function LocationPage(props: {
             {exhibitions[0]?.url && (
               <Link
                 href={exhibitions[0].url}
+                prefetch={false}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-200"
@@ -307,6 +308,7 @@ export default async function LocationPage(props: {
             {mapCity && (
               <Link
                 href={`/${locale}/map?city=${encodeURIComponent(city)}`}
+                prefetch={false}
                 className="rounded border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-200"
               >
                 {messages.locations.exploreCityOnMap.replace(
@@ -386,6 +388,7 @@ export default async function LocationPage(props: {
                     <div className="text-sm bg-slate-200 rounded-md z-20 p-1 mt-4">
                       <Link
                         href={exhibition.exhibition_url || exhibition.url}
+                        prefetch={false}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -473,6 +476,7 @@ export default async function LocationPage(props: {
                     <div className="text-sm bg-slate-200 rounded-md z-20 p-1 mt-4">
                       <Link
                         href={exhibition.exhibition_url || exhibition.url}
+                        prefetch={false}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -540,6 +544,7 @@ export default async function LocationPage(props: {
                     <div className="text-sm bg-slate-200 rounded-md z-20 p-1 mt-4">
                       <Link
                         href={exhibition.exhibition_url || exhibition.url}
+                        prefetch={false}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -555,7 +560,10 @@ export default async function LocationPage(props: {
       )}
 
       <div className="px-5 w-auto h-8 mt-40 mb-20 bg-[#87bdd8] hover:bg-blue-300 text-sm text-slate-100 rounded flex items-center justify-center">
-        <Link href={`/${locale}/map?city=${encodeURIComponent(city)}`}>
+        <Link
+          href={`/${locale}/map?city=${encodeURIComponent(city)}`}
+          prefetch={false}
+        >
           {exhibitions.length > 0
             ? messages.exploreMoreExhibitions.replace("{{city}}", mapCity)
             : messages.exploreExhibitions.replace("{{city}}", mapCity)}

@@ -57,6 +57,7 @@ export default function CityListSearch({
               <li key={city._id || city.id || city.slug}>
                 <Link
                   href={`/${locale}/exhibitions/cities/${city.slug}`}
+                  prefetch={false}
                   className="flex min-h-[56px] items-center justify-between rounded-md border border-slate-200 bg-white px-4 py-3 text-slate-700 transition hover:bg-slate-50 hover:underline"
                 >
                   <span className="text-slate-600">{city.city}</span>

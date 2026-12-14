@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getMapData } from "@/lib/map/getMapData";
 import MapClient from "./MapClient";
+import { Suspense } from "react";
 
-export const revalidate = 300;
+export const revalidate = 21600;
 
 type PageProps = {
   params: Promise<{ locale: string }>;
-  searchParams?: Promise<{ city?: string | string[] }>;
 };
 
 const headings: Record<string, string> = {
@@ -53,15 +53,15 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   };
 }
 
+export function generateStaticParams() {
+  return [{ locale: "en" }, { locale: "fr" }, { locale: "nl" }];
+}
+
 export default async function MapPage(props: PageProps) {
-  const searchParams = await props.searchParams;
   const params = await props.params;
   const { locations, exhibitions } = await getMapData();
 
   const locale = params.locale;
-
-  const initialCity =
-    typeof searchParams?.city === "string" ? searchParams.city : "";
 
   return (
     <main className="mx-auto w-full max-w-7xl px-4 py-8">
@@ -75,12 +75,13 @@ export default async function MapPage(props: PageProps) {
         </p>
       </header>
 
-      <MapClient
-        locations={locations}
-        exhibitions={exhibitions}
-        locale={locale}
-        initialCity={initialCity}
-      />
+      <Suspense fallback={<p>Loading map...</p>}>
+        <MapClient
+          locations={locations}
+          exhibitions={exhibitions}
+          locale={locale}
+        />
+      </Suspense>
 
       <nav className="mt-8 text-sm text-slate-600">
         <p className="mb-3">Explore exhibitions by:</p>

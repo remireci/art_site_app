@@ -444,7 +444,7 @@ export async function getLocations({ onlyWithExhibitions = false } = {}) {
     const locations = await collection_locations.find(query).toArray();
 
     return locations.map((loc) => ({
-      _id: loc._id,
+      _id: loc._id.toString(),
       domain: loc.domain,
       name: loc.location || loc.originalUrl,
       city: loc.city,

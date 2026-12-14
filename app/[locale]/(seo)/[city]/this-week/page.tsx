@@ -245,11 +245,9 @@ function getMetadataDescription(cityName: string) {
   return `Modern and contemporary art exhibitions to see in ${cityName} this week, from major museums and foundations to gallery shows across the city.`;
 }
 
-export async function generateMetadata(
-  props: {
-    params: Promise<{ locale: string; city: string }>;
-  }
-): Promise<Metadata> {
+export async function generateMetadata(props: {
+  params: Promise<{ locale: string; city: string }>;
+}): Promise<Metadata> {
   const params = await props.params;
   const { locale, city: routeCity } = params;
 
@@ -364,11 +362,9 @@ export async function generateMetadata(
   };
 }
 
-export default async function ThisWeekSeoCityPage(
-  props: {
-    params: Promise<{ locale: string; city: string }>;
-  }
-) {
+export default async function ThisWeekSeoCityPage(props: {
+  params: Promise<{ locale: string; city: string }>;
+}) {
   const params = await props.params;
   const { locale, city: routeCity } = params;
 
@@ -495,6 +491,7 @@ export default async function ThisWeekSeoCityPage(
                 <div className="mt-5">
                   <Link
                     href={exhibition.exhibition_url || exhibition.url || "#"}
+                    prefetch={false}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-block rounded bg-slate-200 px-3 py-2 text-sm text-gray-800 hover:bg-slate-300"
@@ -532,6 +529,7 @@ export default async function ThisWeekSeoCityPage(
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href={`/${locale}/${canonicalSlug}-art-exhibitions`}
+              prefetch={false}
               className="rounded bg-[#87bdd8] px-4 py-2 text-sm text-white hover:bg-blue-800"
             >
               View all {cityName} exhibitions
@@ -539,6 +537,7 @@ export default async function ThisWeekSeoCityPage(
 
             <Link
               href={`/${locale}?city=${encodeURIComponent(cityName)}`}
+              prefetch={false}
               className="rounded border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-200"
             >
               Explore {cityName} on the map
@@ -613,6 +612,7 @@ export default async function ThisWeekSeoCityPage(
               <div className="mt-5">
                 <Link
                   href={`/${locale}/${canonicalSlug}-art-exhibitions`}
+                  prefetch={false}
                   className="inline-block rounded bg-[#87bdd8] px-4 py-2 text-sm text-white hover:bg-blue-800"
                 >
                   See all {cityName} exhibitions

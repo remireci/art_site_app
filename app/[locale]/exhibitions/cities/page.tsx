@@ -19,11 +19,9 @@ interface LocationsListPageProps {
   }>;
 }
 
-export async function generateMetadata(
-  props: {
-    params: Promise<{ locale: string }>;
-  }
-): Promise<Metadata> {
+export async function generateMetadata(props: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
   const params = await props.params;
   const messages = await import(
     `../../../../locales/${params.locale}/exhibitions.json`
@@ -93,6 +91,7 @@ export default async function CityList(props: LocationsListPageProps) {
         <div className="mt-8 flex justify-center">
           <Link
             href={`/${locale}`}
+            prefetch={false}
             className="text-sm text-slate-500 underline underline-offset-4 hover:text-slate-700"
           >
             {messages.search}

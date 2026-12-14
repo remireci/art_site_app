@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
 import SearchMap from "@/components/SearchMap";
 
@@ -14,15 +15,22 @@ interface MapClientProps {
   locations: MapLocation[];
   exhibitions: ExhibitionGroup[];
   locale: string;
-  initialCity?: string;
 }
 
-export default function MapClient({
+export default function MapClient(props: MapClientProps) {
+  const searchParams = useSearchParams();
+  const cities = searchParams.getAll("city");
+  const initialCity = cities.length === 1 ? cities[0] : "";
+
+  return <MapContent key={initialCity} {...props} initialCity={initialCity} />;
+}
+
+function MapContent({
   locations,
   exhibitions,
   locale,
-  initialCity = "",
-}: MapClientProps) {
+  initialCity,
+}: MapClientProps & { initialCity: string }) {
   const [query, setQuery] = useState(initialCity);
 
   return (

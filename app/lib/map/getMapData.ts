@@ -1,6 +1,7 @@
 import { extractDomain } from "@/utils/extractDomain";
 import { getLocations, getAgendaItems } from "@/db/mongo";
 import { getPublicExhibitionFilter } from "@/lib/map/getPublicExhibitionFilter";
+import { unstable_cache } from "next/cache";
 
 export type MapLocation = {
   latitude: number;
@@ -32,10 +33,10 @@ export type ExhibitionGroup = {
   exhibitions: MapExhibition[];
 };
 
-export async function getMapData() {
+async function loadMapData(today: string) {
   const [locationDocs, exhibitionDocs] = await Promise.all([
     getLocations({ onlyWithExhibitions: true }),
-    getAgendaItems(getPublicExhibitionFilter(), {
+    getAgendaItems(getPublicExhibitionFilter(today), {
       _id: 1,
       title: 1,
       location: 1,
@@ -71,21 +72,16 @@ export async function getMapData() {
     JSON.stringify(exhibitionDocs),
   );
 
-  const today = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "Europe/Brussels",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date());
-
   const exhibitions: MapExhibition[] = sourceExhibitions.filter(
     (exhibition) => exhibition.date_end_st >= today,
   );
 
+  const exhibitionDomains = new Set(
+    exhibitions.map((exhibition) => extractDomain(exhibition.url)),
+  );
+
   const filteredLocations = locations.filter((location) =>
-    exhibitions.some(
-      (exhibition) => extractDomain(exhibition.url) === location.domain,
-    ),
+    exhibitionDomains.has(location.domain),
   );
 
   const locationsMap = filteredLocations.reduce<Record<string, MapLocation[]>>(
@@ -159,9 +155,26 @@ export async function getMapData() {
     },
   );
 
-  return {
+  const result = {
     locations: filteredLocations,
     exhibitions: uniqueGroups,
     rawExhibitions: exhibitions,
   };
+
+  return result;
+}
+
+const getCachedMapData = unstable_cache(loadMapData, ["public-map-data-v1"], {
+  revalidate: 21600,
+});
+
+export async function getMapData() {
+  const today = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Europe/Brussels",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+
+  return getCachedMapData(today);
 }

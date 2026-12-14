@@ -1,6 +1,11 @@
-export function getPublicExhibitionFilter() {
-  const currentDateString = new Date().toISOString().split("T")[0];
-
+export function getPublicExhibitionFilter(
+  currentDateString = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Europe/Brussels",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date()),
+) {
   return {
     show: true,
     image_reference: {

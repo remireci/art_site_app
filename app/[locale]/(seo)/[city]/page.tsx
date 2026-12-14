@@ -204,11 +204,9 @@ function getMetadataDescription(cityName: string) {
   return `Discover current and upcoming modern and contemporary art exhibitions in ${cityName}. Browse exhibition dates, venues, images, and direct links on Art Now Database.`;
 }
 
-export async function generateMetadata(
-  props: {
-    params: Promise<{ locale: string; city: string }>;
-  }
-): Promise<Metadata> {
+export async function generateMetadata(props: {
+  params: Promise<{ locale: string; city: string }>;
+}): Promise<Metadata> {
   const params = await props.params;
   const { locale, city: routeCity } = params;
 
@@ -292,11 +290,9 @@ export async function generateMetadata(
   };
 }
 
-export default async function SeoCityPage(
-  props: {
-    params: Promise<{ locale: string; city: string }>;
-  }
-) {
+export default async function SeoCityPage(props: {
+  params: Promise<{ locale: string; city: string }>;
+}) {
   const params = await props.params;
   const { locale, city: routeCity } = params;
 
@@ -351,12 +347,14 @@ export default async function SeoCityPage(
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href={`/${locale}?city=${encodeURIComponent(cityName)}`}
+              prefetch={false}
               className="rounded border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
             >
               Explore {cityName} on the map
             </Link>
             <Link
               href={`/${locale}/exhibitions/cities/${canonicalSlug}`}
+              prefetch={false}
               className="rounded bg-[#87bdd8] px-4 py-2 text-sm text-white hover:bg-blue-800"
             >
               View all {cityName} exhibitions
@@ -364,6 +362,7 @@ export default async function SeoCityPage(
             {canonicalSlug === "paris" && (
               <Link
                 href={`/${locale}/${canonicalSlug}-art-exhibitions/this-week`}
+                prefetch={false}
                 className="rounded border border-gray-300 px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
               >
                 See what’s on this week
@@ -485,6 +484,7 @@ export default async function SeoCityPage(
                         href={
                           exhibition.exhibition_url || exhibition.url || "#"
                         }
+                        prefetch={false}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-block rounded bg-slate-200 px-3 py-2 text-sm text-gray-800 hover:bg-slate-300"

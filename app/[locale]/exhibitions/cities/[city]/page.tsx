@@ -325,6 +325,7 @@ export default async function CityPage(props: {
               <div className="mt-4">
                 <Link
                   href={`/${locale}/map?city=${encodeURIComponent(city)}`}
+                  prefetch={false}
                   className="inline-flex items-center rounded border border-gray-300 px-4 py-2 text-sm text-gray-700 transition-colors hover:bg-slate-100"
                 >
                   Explore {city} on the map
@@ -485,6 +486,7 @@ export default async function CityPage(props: {
                       <div className="text-sm bg-slate-200 rounded-md z-20 p-1 mt-4">
                         <Link
                           href={exhibition.exhibition_url || exhibition.url}
+                          prefetch={false}
                           target="_blank"
                           rel="noopener noreferrer"
                         >
@@ -587,6 +589,7 @@ export default async function CityPage(props: {
                                 exhibition.url ||
                                 "#"
                               }
+                              prefetch={false}
                               target="_blank"
                               rel="noopener noreferrer"
                             >
