@@ -9,7 +9,7 @@ const Footer = () => {
   return (
     <footer className="w-full bg-slate-500 px-4 py-3 text-slate-100 font-extralight shadow-md">
       <div className="container mx-auto flex flex-wrap items-center justify-between gap-4 text-center sm:text-left text-xs">
-        <Link href={`/${locale}/art-exhibitions-in-europe`}>
+        <Link href={`/${locale}/art-exhibitions-in-europe`} prefetch={false}>
           Explore exhibitions by city
         </Link>
 
@@ -28,6 +28,7 @@ const Footer = () => {
         <div className="flex flex-wrap justify-center sm:justify-end gap-4">
           <Link
             href={`/${locale}/privacy`}
+            prefetch={false}
             className="text-xs hover:text-gray-400"
           >
             {t("homepage.privacy")}
@@ -35,6 +36,7 @@ const Footer = () => {
 
           <Link
             href={`/${locale}/disclaimer`}
+            prefetch={false}
             className="text-xs hover:text-gray-400"
           >
             {t("homepage.disclaimer")}

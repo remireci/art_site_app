@@ -18,6 +18,7 @@ export default function ExploreNavigation({
       <div className="flex items-center gap-3">
         <Link
           href={`/${locale}/map`}
+          prefetch={false}
           className="group shrink-0"
           aria-label="Explore the exhibition map"
         >
@@ -39,6 +40,7 @@ export default function ExploreNavigation({
         <div className="min-w-0">
           <Link
             href={`/${locale}/map`}
+            prefetch={false}
             className="
                       text-sm font-medium text-slate-700
                       underline-offset-4
@@ -52,6 +54,7 @@ export default function ExploreNavigation({
           <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs">
             <Link
               href={`/${locale}/exhibitions/cities`}
+              prefetch={false}
               className="text-slate-500 underline underline-offset-4 hover:text-slate-900"
             >
               Cities
@@ -59,6 +62,7 @@ export default function ExploreNavigation({
 
             <Link
               href={`/${locale}/exhibitions/locations`}
+              prefetch={false}
               className="text-slate-500 underline underline-offset-4 hover:text-slate-900"
             >
               Locations
